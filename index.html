@@ -54,6 +54,8 @@
     background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%);
   }
   .hero .wrap{position:relative}
+  .brandrow{display:flex;align-items:center;gap:11px}
+  .mark{flex:0 0 auto;width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
   .brand{font-weight:900;font-size:28px;line-height:1.15;letter-spacing:-.3px}
   .rule{width:46px;height:3px;border-radius:3px;background:var(--gold);margin:9px 0 10px}
   .tagline{font-size:12.5px;line-height:1.8;color:#dcccaa;max-width:22em}
@@ -251,7 +253,10 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand" id="brand">فراخ طازة</div>
+    <div class="brandrow">
+      <img class="mark" src="logo.png" alt="AE">
+      <div class="brand" id="brand">فراخ طازة</div>
+    </div>
     <div class="rule"></div>
     <div class="tagline" id="tagline"></div>
     <div class="pill"><span class="dot"></span> مفتوح للطلبات · بنأكد على واتساب</div>
