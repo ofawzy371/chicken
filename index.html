@@ -54,10 +54,9 @@
     background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%);
   }
   .hero .wrap{position:relative}
-  .brandrow{display:flex;align-items:center;gap:11px}
-  .brandrow .brand{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
-  .mark{flex:0 0 auto;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
-  .brand{font-weight:900;font-size:28px;line-height:1.15;letter-spacing:-.3px}
+    .mark{display:block;width:84px;height:84px;object-fit:contain;margin:2px 0 4px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));cursor:pointer}
+  .brand{font-weight:900;font-size:21px;line-height:1.2;letter-spacing:-.2px;overflow-wrap:anywhere}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .rule{width:46px;height:3px;border-radius:3px;background:var(--gold);margin:9px 0 10px}
   .tagline{font-size:12.5px;line-height:1.8;color:#dcccaa;max-width:22em}
   .pill{
@@ -254,10 +253,8 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="brandrow">
-      <img class="mark" src="logo.png" alt="AE">
-      <div class="brand" id="brand">فراخ طازة</div>
-    </div>
+    <img class="mark" id="markLogo" src="logo.png" alt="AE">
+    <div class="brand sr" id="brand">AE</div>
     <div class="rule"></div>
     <div class="tagline" id="tagline"></div>
     <div class="pill"><span class="dot"></span> مفتوح للطلبات · بنأكد على واتساب</div>
@@ -774,12 +771,16 @@
 
   // hidden entry: 5 taps on the brand, or #admin in the URL
   var taps = 0, tapTimer = null;
-  $('#brand').addEventListener('click', function(){
+  ['#brand','#markLogo'].forEach(function(sel){
+    var el = $(sel); if(!el) return;
+    el.addEventListener('click', onBrandTap);
+  });
+  function onBrandTap(){
     taps++;
     clearTimeout(tapTimer);
     tapTimer = setTimeout(function(){ taps = 0; }, 1400);
     if(taps>=5){ taps=0; openAdmin(); }
-  });
+  }
   function hashRoute(){
     if(location.hash === '#admin'){ openAdmin(); return; }
     if(/#p=/.test(location.hash)){ boot(); }
